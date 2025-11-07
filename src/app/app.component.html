@@ -1,0 +1,23 @@
+<!-- Header de la aplicacion -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">MyBooks</a>
+    
+    <div class="navbar-nav ms-auto">
+      <!-- Enlaces cuando NO esta conectado -->
+      <a class="nav-link" routerLink="/home" *ngIf="!isLoggedIn()">Home</a>
+      <a class="nav-link" routerLink="/login" *ngIf="!isLoggedIn()">Login</a>
+      <a class="nav-link" routerLink="/register" *ngIf="!isLoggedIn()">Register</a>
+      
+      <!-- Enlaces cuando SI esta conectado -->
+      <a class="nav-link" routerLink="/books" *ngIf="isLoggedIn()">Books</a>
+      <a class="nav-link" routerLink="/update-books" *ngIf="isLoggedIn()">UpdateBooks</a>
+      <a class="nav-link" routerLink="/add-books" *ngIf="isLoggedIn()">AddBooks</a>
+      <a class="nav-link" routerLink="/profile" *ngIf="isLoggedIn()">Profile</a>
+      <a class="nav-link" href="#" (click)="logout()" *ngIf="isLoggedIn()">Cerrar Sesión</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Contenido principal -->
+<router-outlet></router-outlet>

@@ -1,0 +1,142 @@
+<div class="container mt-4 fade-in">
+  <div class="main-container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="text-center mb-4">
+          <h2 class="text-primary">Mi Perfil</h2>
+          <p class="text-muted">Gestiona tu información personal</p>
+        </div>
+        
+        <div class="card">
+          <div class="card-header text-center">
+            <h3 class="mb-0">
+              <span *ngIf="!isEditMode">Información del Usuario</span>
+              <span *ngIf="isEditMode">Editar Perfil</span>
+            </h3>
+          </div>
+        <div class="card-body">
+          <div *ngIf="user && !isEditMode" class="profile-view">
+            <!-- Modo Vista -->
+            <div class="row mb-3">
+              <div class="col-sm-3">
+                <strong>Nombre:</strong>
+              </div>
+              <div class="col-sm-9">
+                {{ user.name }}
+              </div>
+            </div>
+            
+            <div class="row mb-3">
+              <div class="col-sm-3">
+                <strong>Apellido:</strong>
+              </div>
+              <div class="col-sm-9">
+                {{ user.last_name }}
+              </div>
+            </div>
+            
+            <div class="row mb-3">
+              <div class="col-sm-3">
+                <strong>Email:</strong>
+              </div>
+              <div class="col-sm-9">
+                {{ user.email }}
+              </div>
+            </div>
+            
+            <div class="row mb-3" *ngIf="user.photo">
+              <div class="col-sm-3">
+                <strong>Foto:</strong>
+              </div>
+              <div class="col-sm-9">
+                <img [src]="user.photo" alt="Foto de perfil" class="profile-photo img-thumbnail" style="max-width: 150px;">
+              </div>
+            </div>
+
+            <div class="text-center mt-4">
+              <button class="btn btn-primary me-2" (click)="activarModoEdicion()">
+                Editar Perfil
+              </button>
+              <button class="btn btn-secondary" (click)="cerrarSesion()">
+                Cerrar Sesión
+              </button>
+            </div>
+          </div>
+
+          <div *ngIf="isEditMode" class="profile-edit">
+            <!-- Modo Edición -->
+            <form (ngSubmit)="guardarCambios()">
+              <div class="mb-3">
+                <label for="name" class="form-label">Nombre *</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="name" 
+                  [(ngModel)]="editUser.name" 
+                  name="name" 
+                  required>
+              </div>
+
+              <div class="mb-3">
+                <label for="lastName" class="form-label">Apellido *</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="lastName" 
+                  [(ngModel)]="editUser.last_name" 
+                  name="lastName" 
+                  required>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email *</label>
+                <input 
+                  type="email" 
+                  class="form-control" 
+                  id="email" 
+                  [(ngModel)]="editUser.email" 
+                  name="email" 
+                  required>
+              </div>
+
+              <div class="mb-3">
+                <label for="photo" class="form-label">URL de la Foto</label>
+                <input 
+                  type="url" 
+                  class="form-control" 
+                  id="photo" 
+                  [(ngModel)]="editUser.photo" 
+                  name="photo" 
+                  placeholder="https://ejemplo.com/mi-foto.jpg">
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label">Nueva Contraseña</label>
+                <input 
+                  type="password" 
+                  class="form-control" 
+                  id="password" 
+                  [(ngModel)]="editUser.password" 
+                  name="password" 
+                  placeholder="Dejar vacío para mantener la actual">
+              </div>
+
+              <div class="text-center">
+                <button type="submit" class="btn btn-success me-2">
+                  Guardar Cambios
+                </button>
+                <button type="button" class="btn btn-secondary" (click)="cancelarEdicion()">
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div *ngIf="!user" class="text-center">
+            <p>Cargando información del usuario...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
